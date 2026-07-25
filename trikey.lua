@@ -15,25 +15,26 @@ end
 
 function M.proc.func(key, env)
 	local repr = key:repr()
-	local char = key_conv.repr2char[repr]
+	local sym = key_conv.repr2char[repr]
 
 	local context = env.engine.context
 	local commit_text = context:get_commit_text() or ""
 	local input = context.input or ""
 	local back_seg = context.composition:back()
-	local len = back_seg.length
-	local abc = back_seg:has_tag("abc")
+	local seg_len = back_seg.length
 
-	if len % 3 == 0 and abc and char then
-		if not env.initials:find(char,1,true) and commit_text then
-			env.engine:commit_text(commit_text)
-			context:clear()
-		end
-	elseif back_seg:has_tag("punct") and len == 1 and not key:release() then
-		if input ~= "" and env.initials:find(input:sub(#input,#input),1,true) then
-			if char and env.alphabet:find(char,1,true) then
+	if seg_len % 3 == 0 and back_seg:has_tag("abc") and sym then
+		if not env.initials:find(sym,1,true) and commit_text then
+			if repr ~= "space" then
+				env.engine:commit_text(commit_text)
 				context:clear()
-				context:push_input(input..char)
+			end
+		end
+	elseif back_seg:has_tag("punct") and seg_len == 1 and not key:release() then
+		if input ~= "" and env.initials:find(input:sub(#input,#input),1,true) then
+			if sym and env.alphabet:find(sym,1,true) then
+				context:clear()
+				context:push_input(input..sym)
 				return 1
 			end
 		end
