@@ -12,8 +12,7 @@ function P.func(key, env)
 	local commit_text = context:get_commit_text()
 
 	if repr == "Return" and commit_text then
-		env.engine:commit_text(commit_text)
-		context:clear()
+		context:commit()
 	end
 
 	return 2

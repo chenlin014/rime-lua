@@ -26,8 +26,7 @@ function M.proc.func(key, env)
 	if seg_len % 3 == 0 and back_seg:has_tag("abc") and sym then
 		if not env.initials:find(sym,1,true) and commit_text then
 			if repr ~= "space" then
-				env.engine:commit_text(commit_text)
-				context:clear()
+				context:commit()
 			end
 		end
 	elseif back_seg:has_tag("punct") and seg_len == 1 and not key:release() then

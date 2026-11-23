@@ -17,12 +17,10 @@ function P.func(key, env)
 
 	local back_seg = context.composition:back()
 	if back_seg:has_tag("abc") then
-		env.engine:commit_text(commit_text)
-		context:clear()
+		context:commit()
 	elseif back_seg:has_tag("punct") then
 		if context:get_option("ascii_punct") then
-			env.engine:commit_text(commit_text)
-			context:clear()
+			context:commit()
 		end
 	end
 
